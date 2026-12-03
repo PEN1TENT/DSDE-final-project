@@ -283,10 +283,8 @@ def compute_camera_annual_risk(cameras: pd.DataFrame, road_events: pd.DataFrame)
     })
 
 
-def build_interim_tables(cameras: pd.DataFrame, cache_dir: Path, interim_dir: Path) -> None:
-    """Convert cached Longdo files into clean parquet tables under data/interim/."""
-    interim_dir.mkdir(parents=True, exist_ok=True)
-
+def build_longdo_frames(cameras: pd.DataFrame, cache_dir: Path) -> dict[str, pd.DataFrame]:
+    """Convert cached Longdo files into clean DataFrames (for DuckLake or Parquet)."""
     type_map_th: dict[int, str] = {}
     type_map_en: dict[int, str] = {}
     et_path = cache_dir / "longdo_event_types.json"
@@ -324,12 +322,10 @@ def build_interim_tables(cameras: pd.DataFrame, cache_dir: Path, interim_dir: Pa
 
     ev_df["nearest_camera_id"] = nearest_cam
     ev_df["nearest_camera_km"] = np.round(nearest_km, 3)
-    ev_df.to_parquet(interim_dir / "longdo_events.parquet", index=False)
 
     # 2. Live interactive SPA events
     live_payload = json.loads((cache_dir / "longdo_live_events.json").read_text(encoding="utf-8"))
     live_df = pd.DataFrame(live_payload.get("items", []))
-    live_df.to_parquet(interim_dir / "longdo_live_events.parquet", index=False)
 
     # 3. 5-min Bangkok Traffic Index
     idx_df = pd.read_csv(cache_dir / "longdo_traffic_index_study_week.csv")
@@ -337,42 +333,62 @@ def build_interim_tables(cameras: pd.DataFrame, cache_dir: Path, interim_dir: Pa
     idx_df["date_str"] = idx_df["dt"].dt.strftime("%Y-%m-%d")
     idx_df["hour"] = idx_df["dt"].dt.hour
     idx_df["index"] = pd.to_numeric(idx_df["index"], errors="coerce")
-    idx_df.to_parquet(interim_dir / "longdo_traffic_index.parquet", index=False)
 
     # 4. Annual 2026 per-camera risk
     risk_df = pd.read_csv(cache_dir / "longdo_camera_risk_2026.csv")
     risk_df["camera_id"] = risk_df["camera_id"].astype(str)
-    risk_df.to_parquet(interim_dir / "longdo_camera_risk.parquet", index=False)
 
+    return {
+        "events": ev_df,
+        "live_events": live_df,
+        "traffic_index": idx_df,
+        "camera_risk": risk_df,
+    }
+
+
+def build_interim_tables(cameras: pd.DataFrame, cache_dir: Path, interim_dir: Path) -> None:
+    """Convert cached Longdo files into clean parquet tables under data/interim/."""
+    interim_dir.mkdir(parents=True, exist_ok=True)
+    frames = build_longdo_frames(cameras, cache_dir)
+    frames["events"].to_parquet(interim_dir / "longdo_events.parquet", index=False)
+    frames["live_events"].to_parquet(interim_dir / "longdo_live_events.parquet", index=False)
+    frames["traffic_index"].to_parquet(interim_dir / "longdo_traffic_index.parquet", index=False)
+    frames["camera_risk"].to_parquet(interim_dir / "longdo_camera_risk.parquet", index=False)
+    ev_df = frames["events"]
     print(
         f"[longdo] wrote interim parquet tables: "
         f"{len(ev_df)} study-week events ({int(ev_df['is_road_event'].sum())} road-related), "
-        f"{len(live_df)} live SPA events, {len(idx_df)} traffic-index rows",
+        f"{len(frames['live_events'])} live SPA events, {len(frames['traffic_index'])} traffic-index rows",
         flush=True,
     )
 
 
-def analyze_longdo(
-    snaps_path: Path,
-    shocks_path: Path,
-    interim_dir: Path,
-    cameras_path: Path,
-    out_dir: Path,
+def analyze_longdo_frames(
+    snaps: pd.DataFrame,
+    shocks: pd.DataFrame,
+    events: pd.DataFrame,
+    tidx: pd.DataFrame,
+    cams: pd.DataFrame,
+    risk: pd.DataFrame | None = None,
+    osm: pd.DataFrame | None = None,
+    dna: pd.DataFrame | None = None,
     n_perm: int = 2000,
     seed: int = 42,
 ) -> dict[str, pd.DataFrame]:
-    """Cross-validate CCTV data against Longdo Traffic Index, road incidents, and shocks."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    snaps = pd.read_parquet(snaps_path)
+    """Cross-validate CCTV data against Longdo Traffic Index, road incidents, and shocks in memory."""
+    snaps = snaps.copy()
     snaps["camera_id"] = snaps["camera_id"].astype(str)
     snaps["date_str"] = pd.to_datetime(snaps["timestamp"]).dt.strftime("%Y-%m-%d")
-    shocks = pd.read_csv(shocks_path)
+    shocks = shocks.copy()
     shocks["camera_id"] = shocks["camera_id"].astype(str)
-    cams = pd.read_csv(cameras_path)
+    cams = cams.copy()
     cams["camera_id"] = cams["camera_id"].astype(str)
-
-    events = pd.read_parquet(interim_dir / "longdo_events.parquet")
-    tidx = pd.read_parquet(interim_dir / "longdo_traffic_index.parquet")
+    events = events.copy()
+    if "start_dt" in events.columns:
+        events["start_dt"] = pd.to_datetime(events["start_dt"], errors="coerce")
+    if "stop_dt" in events.columns:
+        events["stop_dt"] = pd.to_datetime(events["stop_dt"], errors="coerce")
+    tidx = tidx.copy()
 
     # 1. Hourly citywide CCTV calibrated volume vs. Longdo Bangkok Traffic Index
     hourly_cctv = (
@@ -455,9 +471,6 @@ def analyze_longdo(
             "mon31_eve_longdo_pct": round(mon_idx_pct, 2) if pd.notna(mon_idx_pct) else np.nan,
         }
     ])
-    val_summary.to_csv(out_dir / "longdo_validation.csv", index=False)
-    val.to_csv(out_dir / "longdo_hourly_comparison.csv", index=False)
-
     # 2. Nearby road-incident impact on CCTV camera excess (within 500m and 1km during active window)
     road_ev = events[events["is_road_event"]].dropna(subset=["latitude", "longitude", "start_dt"]).copy()
     road_ev["stop_eff"] = road_ev["stop_dt"].fillna(road_ev["start_dt"] + pd.Timedelta(hours=1))
@@ -546,8 +559,6 @@ def analyze_longdo(
             })
 
     impact_df = pd.DataFrame(impact_rows)
-    impact_df.to_csv(out_dir / "longdo_incident_impact.csv", index=False)
-
     # 3. Cross-match our 262 detected CCTV traffic shocks against Longdo road incidents (<= 1.0 km, +-1 h)
     cam_coords = cams.set_index("camera_id")[["latitude", "longitude"]]
     shocks_geo = shocks.join(cam_coords, on="camera_id")
@@ -585,26 +596,28 @@ def analyze_longdo(
     matches_df = pd.DataFrame(shock_matches)
     if len(matches_df) > 0:
         matches_df = matches_df.sort_values(["distance_km", "z_score"], key=lambda s: s.abs() if s.name == "z_score" else s)
-    matches_df.to_csv(out_dir / "longdo_shock_matches.csv", index=False)
+    else:
+        matches_df = pd.DataFrame(columns=[
+            "camera_id", "camera_name", "date_str", "hour", "z_score", "pct_vs_usual",
+            "shock_type", "eid", "event_type", "event_type_th", "event_title",
+            "event_start", "distance_km",
+        ])
 
     # 4. Annual 2026 accident-risk statistical tests (OSM geometry, CCTV volume, Traffic DNA)
     risk_rows = []
-    risk_pq = interim_dir / "longdo_camera_risk.parquet"
-    osm_pq = interim_dir / "osm_context.parquet"
-    dna_pq = Path("data/processed/dna/camera_dna.parquet")
-    if risk_pq.exists():
-        risk = pd.read_parquet(risk_pq)
+    if risk is not None and not risk.empty:
+        risk = risk.copy()
         risk["camera_id"] = risk["camera_id"].astype(str)
         cam_vol = snaps.groupby("camera_id", as_index=False).agg(mean_cal=("n_calibrated", "mean"))
         rm = risk.merge(cam_vol, on="camera_id", how="inner")
-        if osm_pq.exists():
-            osm = pd.read_parquet(osm_pq)
-            osm["camera_id"] = osm["camera_id"].astype(str)
-            rm = rm.merge(osm, on="camera_id", how="left")
-        if dna_pq.exists():
-            dna = pd.read_parquet(dna_pq)
-            dna["camera_id"] = dna["camera_id"].astype(str)
-            rm = rm.merge(dna[["camera_id", "cluster_id"]], on="camera_id", how="left")
+        if osm is not None and not osm.empty:
+            osm_c = osm.copy()
+            osm_c["camera_id"] = osm_c["camera_id"].astype(str)
+            rm = rm.merge(osm_c, on="camera_id", how="left")
+        if dna is not None and not dna.empty:
+            dna_c = dna.copy()
+            dna_c["camera_id"] = dna_c["camera_id"].astype(str)
+            rm = rm.merge(dna_c[["camera_id", "cluster_id"]], on="camera_id", how="left")
 
         def _spearman_perm(x_s: pd.Series, y_s: pd.Series) -> tuple[float, float]:
             valid = x_s.notna() & y_s.notna()
@@ -669,7 +682,6 @@ def analyze_longdo(
                 })
 
     risk_tests_df = pd.DataFrame(risk_rows)
-    risk_tests_df.to_csv(out_dir / "longdo_accident_risk.csv", index=False)
 
     print(
         f"[longdo-analyze] CCTV vs Longdo Index: r={pearson_r:.3f}, rho={spearman_r:.3f} (p={corr_p:.4f}) "
@@ -681,10 +693,45 @@ def analyze_longdo(
     )
     return {
         "validation": val_summary,
+        "hourly_comparison": val,
         "impact": impact_df,
         "shock_matches": matches_df,
         "accident_risk": risk_tests_df,
     }
+
+
+def analyze_longdo(
+    snaps_path: Path,
+    shocks_path: Path,
+    interim_dir: Path,
+    cameras_path: Path,
+    out_dir: Path,
+    n_perm: int = 2000,
+    seed: int = 42,
+) -> dict[str, pd.DataFrame]:
+    """File-based wrapper around `analyze_longdo_frames`."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    risk_pq = interim_dir / "longdo_camera_risk.parquet"
+    osm_pq = interim_dir / "osm_context.parquet"
+    dna_pq = Path("data/processed/dna/camera_dna.parquet")
+    res = analyze_longdo_frames(
+        snaps=pd.read_parquet(snaps_path),
+        shocks=pd.read_csv(shocks_path),
+        events=pd.read_parquet(interim_dir / "longdo_events.parquet"),
+        tidx=pd.read_parquet(interim_dir / "longdo_traffic_index.parquet"),
+        cams=pd.read_csv(cameras_path),
+        risk=pd.read_parquet(risk_pq) if risk_pq.exists() else None,
+        osm=pd.read_parquet(osm_pq) if osm_pq.exists() else None,
+        dna=pd.read_parquet(dna_pq) if dna_pq.exists() else None,
+        n_perm=n_perm,
+        seed=seed,
+    )
+    res["validation"].to_csv(out_dir / "longdo_validation.csv", index=False)
+    res["hourly_comparison"].to_csv(out_dir / "longdo_hourly_comparison.csv", index=False)
+    res["impact"].to_csv(out_dir / "longdo_incident_impact.csv", index=False)
+    res["shock_matches"].to_csv(out_dir / "longdo_shock_matches.csv", index=False)
+    res["accident_risk"].to_csv(out_dir / "longdo_accident_risk.csv", index=False)
+    return res
 
 
 def main() -> None:

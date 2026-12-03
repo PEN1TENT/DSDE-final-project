@@ -512,6 +512,105 @@ def longdo_validation_chart(insights_dir: Path, interim_dir: Path, cameras_path:
     plt.close(fig)
 
 
+def generate_all_from_lake(
+    lake,
+    out_dir: Path = Path("reports/figures"),
+    first_counts: Path | None = Path("data/interim/image_counts.parquet"),
+    boot: int = 300,
+) -> int:
+    """Render all report figures directly from a PyDuckLake `DuckLakeStore`."""
+    import tempfile
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    effect = lake.read_table("gold.rain_effect")
+    snaps = lake.read_table("silver.rain_snapshots")
+    snaps["timestamp"] = pd.to_datetime(snaps["timestamp"])
+
+    rain_levels(effect, out_dir / "rain_levels.png")
+    wet_dry_by_hour(snaps, out_dir / "wet_dry_by_hour.png", boot)
+    leave_one_day_out(snaps, out_dir / "leave_one_day_out.png")
+    n_charts = 3
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for sub in ("dna", "insights", "audit", "interim", "labels"):
+            (root / sub).mkdir()
+
+        # Detector calibration chart (requires first-pass YOLO11-S counts if available)
+        if (
+            first_counts is not None
+            and Path(first_counts).exists()
+            and lake.table_exists("bronze.images")
+            and lake.table_exists("bronze.image_counts")
+            and lake.table_exists("bronze.weather")
+            and lake.table_exists("bronze.hand_labels")
+            and lake.table_exists("bronze.label_assignments")
+        ):
+            img_p = root / "interim/images.parquet"
+            cnt_p = root / "interim/counts.parquet"
+            w_p = root / "interim/weather.parquet"
+            lake.read_table("bronze.images").to_parquet(img_p, index=False)
+            lake.read_table("bronze.image_counts").to_parquet(cnt_p, index=False)
+            lake.read_table("bronze.weather").to_parquet(w_p, index=False)
+            lake.read_table("bronze.hand_labels").to_csv(root / "labels/export.csv", index=False)
+            lake.read_table("bronze.label_assignments").to_csv(root / "labels/assignments.csv", index=False)
+            detector_error(img_p, cnt_p, Path(first_counts), w_p, root / "labels", out_dir / "detector_error.png")
+            n_charts += 1
+
+        if lake.table_exists("gold.hourly_archetypes"):
+            lake.read_table("gold.hourly_archetypes").to_parquet(root / "dna/hourly_archetypes.parquet", index=False)
+            lake.read_table("gold.dna_significance_tests").to_csv(root / "dna/significance_tests.csv", index=False)
+            lake.read_table("gold.cluster_profiles").to_csv(root / "dna/cluster_profiles.csv", index=False)
+            lake.read_table("gold.dna_model_selection").to_csv(root / "dna/model_selection.csv", index=False)
+            traffic_dna(root / "dna", out_dir / "traffic_dna.png")
+            n_charts += 1
+
+        if lake.table_exists("gold.rain_vulnerability"):
+            lake.read_table("gold.rain_vulnerability").to_csv(root / "insights/rain_vulnerability.csv", index=False)
+            rain_vulnerability_chart(root / "insights", out_dir / "rain_vulnerability.png")
+            n_charts += 1
+
+        if lake.table_exists("gold.tidal_pairs") and lake.table_exists("gold.tidal_hourly"):
+            lake.read_table("gold.tidal_pairs").to_csv(root / "insights/tidal_pairs.csv", index=False)
+            lake.read_table("gold.tidal_hourly").to_parquet(root / "insights/tidal_hourly.parquet", index=False)
+            tidal_flow_chart(root / "insights", out_dir / "tidal_flow.png")
+            n_charts += 1
+
+        if (
+            lake.table_exists("gold.distance_decay")
+            and lake.table_exists("gold.spatial_tests")
+            and lake.table_exists("gold.hourly_outages")
+        ):
+            lake.read_table("gold.distance_decay").to_csv(root / "insights/distance_decay.csv", index=False)
+            lake.read_table("gold.spatial_tests").to_csv(root / "insights/spatial_tests.csv", index=False)
+            lake.read_table("gold.hourly_outages").to_csv(root / "audit/hourly_outages.csv", index=False)
+            spatial_and_audit_chart(root / "insights", root / "audit", out_dir / "spatial_and_audit.png")
+            n_charts += 1
+
+        if (
+            lake.table_exists("gold.longdo_hourly_comparison")
+            and lake.table_exists("gold.longdo_validation")
+            and lake.table_exists("bronze.longdo_camera_risk")
+            and lake.table_exists("bronze.osm_context")
+            and lake.table_exists("bronze.cameras")
+        ):
+            lake.read_table("gold.longdo_hourly_comparison").to_csv(
+                root / "insights/longdo_hourly_comparison.csv", index=False
+            )
+            lake.read_table("gold.longdo_validation").to_csv(root / "insights/longdo_validation.csv", index=False)
+            lake.read_table("bronze.longdo_camera_risk").to_parquet(
+                root / "interim/longdo_camera_risk.parquet", index=False
+            )
+            lake.read_table("bronze.osm_context").to_parquet(root / "interim/osm_context.parquet", index=False)
+            cams_p = root / "interim/cameras.csv"
+            lake.read_table("bronze.cameras").to_csv(cams_p, index=False)
+            longdo_validation_chart(root / "insights", root / "interim", cams_p, out_dir / "longdo_validation.png")
+            n_charts += 1
+
+    return n_charts
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--processed", type=Path, default=Path("data/processed/l640"))

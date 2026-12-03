@@ -19,6 +19,7 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 ROOT = Path(__file__).resolve().parents[2]
+LAKE_DIR = ROOT / "data/lake"
 MART = ROOT / "data/processed/dashboard"
 EFFECT = ROOT / "data/processed/l640/rain_effect.csv"
 DNA = ROOT / "data/processed/dna"
@@ -40,8 +41,56 @@ ARCH_COLORS = {
 st.set_page_config(page_title="Bangkok CCTV: rain and traffic", page_icon="🚦", layout="wide")
 
 
+def _try_load_ducklake():
+    """Read dashboard tables directly from PyDuckLake gold layer when available locally."""
+    if not (LAKE_DIR / "catalog.duckdb").exists():
+        return None
+    try:
+        from cctv.lake import DuckLakeStore
+    except Exception:
+        return None
+    try:
+        with DuckLakeStore(LAKE_DIR) as lake:
+            if not (lake.table_exists("gold.dashboard_snapshots") and lake.table_exists("gold.dashboard_cameras")):
+                return None
+            snaps = lake.read_table("gold.dashboard_snapshots")
+            snaps["timestamp"] = pd.to_datetime(snaps["timestamp"])
+            snaps["date"] = pd.to_datetime(snaps["date"])
+            cams = lake.read_table("gold.dashboard_cameras")
+            effect = lake.read_table("gold.rain_effect")
+            dna_tables = {}
+            if lake.table_exists("gold.dna_significance_tests"):
+                dna_tables["sel"] = lake.read_table("gold.dna_model_selection")
+                dna_tables["profs"] = lake.read_table("gold.cluster_profiles")
+                dna_tables["sig"] = lake.read_table("gold.dna_significance_tests")
+                dna_tables["hourly"] = lake.read_table("gold.hourly_archetypes")
+            ins_tables = {}
+            if lake.table_exists("gold.rain_vulnerability"):
+                ins_tables["vuln"] = lake.read_table("gold.rain_vulnerability")
+                ins_tables["tidal_pairs"] = lake.read_table("gold.tidal_pairs")
+                ins_tables["tidal_hourly"] = lake.read_table("gold.tidal_hourly")
+                ins_tables["decay"] = lake.read_table("gold.distance_decay")
+                ins_tables["spatial_tests"] = lake.read_table("gold.spatial_tests")
+                ins_tables["links"] = lake.read_table("gold.corridor_links")
+            audit_tables = {}
+            if lake.table_exists("gold.camera_health"):
+                audit_tables["health"] = lake.read_table("gold.camera_health")
+                audit_tables["outages"] = lake.read_table("gold.hourly_outages")
+            if lake.table_exists("gold.traffic_shocks"):
+                audit_tables["shocks"] = lake.read_table("gold.traffic_shocks")
+                audit_tables["daily_eve"] = lake.read_table("gold.daily_evening_audit")
+                audit_tables["mon31"] = lake.read_table("gold.mon31_hourly")
+            snap_id = lake.latest_snapshot_id()
+            return snaps, cams, effect, dna_tables, ins_tables, audit_tables, f"PyDuckLake gold (snap #{snap_id})"
+    except Exception:
+        return None
+
+
 @st.cache_data
 def load():
+    dl = _try_load_ducklake()
+    if dl is not None:
+        return dl
     snaps = pd.read_parquet(MART / "snapshots.parquet")
     cams = pd.read_parquet(MART / "cameras.parquet")
     effect = pd.read_csv(EFFECT)
@@ -67,14 +116,14 @@ def load():
         audit_tables["shocks"] = pd.read_csv(AUDIT / "traffic_shocks.csv")
         audit_tables["daily_eve"] = pd.read_csv(AUDIT / "daily_evening_audit.csv")
         audit_tables["mon31"] = pd.read_csv(AUDIT / "mon31_hourly.csv")
-    return snaps, cams, effect, dna_tables, ins_tables, audit_tables
+    return snaps, cams, effect, dna_tables, ins_tables, audit_tables, "Exported Gold mart (data/processed)"
 
 
 def pct_vs_usual(excess: pd.Series) -> float:
     return 100 * float(np.expm1(excess.mean())) if len(excess) else np.nan
 
 
-snaps, cams, effect, dna_tables, ins_tables, audit_tables = load()
+snaps, cams, effect, dna_tables, ins_tables, audit_tables, backend_label = load()
 has_osm = "road_class" in cams.columns and cams["road_class"].notna().any()
 has_dna = "archetype" in snaps.columns and snaps["archetype"].notna().any()
 
@@ -97,6 +146,7 @@ if has_osm:
 if has_dna:
     f = f[f["archetype"].isin(arch_pick) | f["archetype"].isna()]
 st.sidebar.caption(f"{len(f):,} of {len(snaps):,} snapshots selected")
+st.sidebar.caption(f"Backend: {backend_label}")
 
 st.title("Does rain make Bangkok roads more congested?")
 st.caption("100 BMA traffic cameras, 25–31 Aug 2026, one image every ~10 min. Vehicles counted with YOLO11-L, "

@@ -41,10 +41,12 @@ def condition(hour: pd.Series, rain_mm: pd.Series) -> pd.Series:
     return period + np.where(rain_mm > 0.1, " wet", " dry")
 
 
-def calibrate(df: pd.DataFrame, labels: Path, labelled: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+def calibrate_frames(
+    df: pd.DataFrame, labels_df: pd.DataFrame, assignments_df: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Add n_calibrated = sum over classes of model count x (hand / model) in that condition."""
-    lab = pd.read_csv(labels / labelled.name).merge(
-        pd.read_csv(labels / "assignments.csv")[["who", "path", "role"]], on=["who", "path"])
+    df = df.copy()
+    lab = labels_df.merge(assignments_df[["who", "path", "role"]], on=["who", "path"])
     lab = lab[(lab["role"] == "own") & (lab["unusable"] == 0)]
     lab = lab.merge(df[["path", "hour", "rain_now"] + [f"n_{c}" for cs in CLASSES.values() for c in cs]], on="path")
     lab["cond"] = condition(lab["hour"], lab["rain_now"])
@@ -62,16 +64,29 @@ def calibrate(df: pd.DataFrame, labels: Path, labelled: Path) -> tuple[pd.DataFr
     return df, table
 
 
-def load(images: Path, counts: Path, weather: Path, audit: Path | None = None) -> pd.DataFrame:
-    img = pd.read_parquet(
-        images, columns=["path", "camera_id", "timestamp", "brightness", "contrast", "sharpness", "frozen"]
+def calibrate(df: pd.DataFrame, labels: Path, labelled: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """File-based wrapper around `calibrate_frames`."""
+    return calibrate_frames(
+        df,
+        pd.read_csv(labels / labelled.name),
+        pd.read_csv(labels / "assignments.csv"),
     )
-    cnt = pd.read_parquet(counts, columns=["path", "n_vehicles", "covered_fraction",
-                                           "n_motorcycle", "n_car", "n_truck", "n_bus", "n_bicycle"])
-    df = img.merge(cnt, on="path").dropna(subset=["timestamp"])
-    if audit is not None and audit.exists():
-        fa = pd.read_parquet(audit, columns=["path", "blank", "visual_frozen", "usable"])
-        df = df.merge(fa, on="path", how="left")
+
+
+def load_frames(
+    img: pd.DataFrame,
+    cnt: pd.DataFrame,
+    w: pd.DataFrame,
+    fa: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Join images, detector counts, frame audit, and hourly rain in memory."""
+    img_cols = ["path", "camera_id", "timestamp", "brightness", "contrast", "sharpness", "frozen"]
+    cnt_cols = ["path", "n_vehicles", "covered_fraction",
+                "n_motorcycle", "n_car", "n_truck", "n_bus", "n_bicycle"]
+    df = img[img_cols].merge(cnt[cnt_cols], on="path").dropna(subset=["timestamp"])
+    df["timestamp"] = pd.to_datetime(df["timestamp"])
+    if fa is not None and not fa.empty:
+        df = df.merge(fa[["path", "blank", "visual_frozen", "usable"]], on="path", how="left")
         n_before = len(df)
         n_blank = int(df["blank"].fillna(False).sum())
         n_vfrozen = int(df["visual_frozen"].fillna(False).sum())
@@ -81,10 +96,9 @@ def load(images: Path, counts: Path, weather: Path, audit: Path | None = None) -
         df = df[(~df["frozen"]) & (df["contrast"] >= 10.0)].copy()
     df["camera_id"] = df["camera_id"].astype(int)
 
-    w = pd.read_parquet(weather)
+    w = w.copy()
     w["camera_id"] = w["camera_id"].astype(int)
-    # Open-Meteo `hour` H holds rain from H-1 to H. "now" = the hour the snapshot falls in,
-    # "before" = the hour before that, "after2h" = the two hours before "now" (lag check).
+    w["hour"] = pd.to_datetime(w["hour"])
     rain = w.set_index(["camera_id", "hour"])["precipitation_mm"]
     now_end = df["timestamp"].dt.ceil("h")
 
@@ -98,6 +112,50 @@ def load(images: Path, counts: Path, weather: Path, audit: Path | None = None) -
     df["date"] = df["timestamp"].dt.date
     df["daytype"] = np.where(df["timestamp"].dt.day_of_week >= 5, "weekend", "weekday")
     return df.dropna(subset=["rain_now"])
+
+
+def load(images: Path, counts: Path, weather: Path, audit: Path | None = None) -> pd.DataFrame:
+    img = pd.read_parquet(
+        images, columns=["path", "camera_id", "timestamp", "brightness", "contrast", "sharpness", "frozen"]
+    )
+    cnt = pd.read_parquet(counts, columns=["path", "n_vehicles", "covered_fraction",
+                                           "n_motorcycle", "n_car", "n_truck", "n_bus", "n_bicycle"])
+    fa = (
+        pd.read_parquet(audit, columns=["path", "blank", "visual_frozen", "usable"])
+        if audit is not None and audit.exists()
+        else None
+    )
+    w = pd.read_parquet(weather)
+    return load_frames(img, cnt, w, fa)
+
+
+def run_rain_frames(
+    img: pd.DataFrame,
+    cnt: pd.DataFrame,
+    weather: pd.DataFrame,
+    labels_df: pd.DataFrame,
+    assignments_df: pd.DataFrame,
+    audit_df: pd.DataFrame | None = None,
+    n_boot: int = 500,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """End-to-end rain stage operating on DataFrames (used by DuckLake pipeline).
+
+    Returns (rain_snapshots_df, rain_effect_df, calibration_factors_df).
+    """
+    df, factors = calibrate_frames(load_frames(img, cnt, weather, audit_df), labels_df, assignments_df)
+    df = add_excess(df)
+    results = []
+    for col in ("rain_now", "rain_before", "rain_2h_before"):
+        results.append(effect_table(df, col, n_boot).assign(timing=col))
+    df["wet"] = df["rain_now"] > 0.1
+    df["period"] = pd.cut(
+        df["hour"], [5, 9, 16, 19, 22],
+        labels=["morning 6-9", "midday 10-16", "evening 17-19", "late 20-21"], right=True,
+    ).astype(str)
+    effect = pd.concat(results, ignore_index=True)
+    snaps = df.drop(columns=["date"])
+    factors_out = factors.reset_index().rename(columns={"index": "cond"})
+    return snaps, effect, factors_out
 
 
 def add_excess(df: pd.DataFrame) -> pd.DataFrame:

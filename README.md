@@ -85,19 +85,28 @@ The write-up is [`reports/report.md`](reports/report.md).
 | Open-Meteo archive | REST API | `cctv.weather` | hourly rain per camera |
 | OpenStreetMap | Overpass API (QL queries) | `cctv.osm` | road class, lanes, speed limit, bridge, traffic signals (100 m / 500 m), schools / hospitals / malls / rail stations / bus stops within 500 m |
 | sunrise-sunset.org | REST API | `cctv.daylight` | sunrise, sunset, civil twilight per day → day / twilight / night per snapshot |
+| Longdo Traffic | Playwright SPA + archive | `cctv.longdo` | study-week road incidents, live SPA events, 5-min Bangkok Traffic Index, 2026 annual accident density |
 
 Raw API responses are cached in `data/raw/external/` (committed), so these steps re-run offline.
 
-## Whole pipeline
+## Whole pipeline (PyDuckLake Medallion Lakehouse)
+
+All 18 stages run against an ACID-versioned [`pyducklake`](https://github.com/jghoman/pyducklake) catalog (`data/lake/catalog.duckdb` + Parquet files in `data/lake/files/`), organized into Medallion layers (`bronze` → `silver` → `gold` + `meta.pipeline_runs` lineage):
 
 ```bash
-uv run python -m cctv.pipeline             # runs only the steps whose outputs are missing or out of date
+uv run python -m cctv.pipeline             # incremental run via DuckLake snapshot lineage
 uv run python -m cctv.pipeline --dry-run   # show what would run
 uv run python -m cctv.pipeline --force --from rain
+
+# Inspect the DuckLake catalog, SQL views, lineage, and time travel
+uv run python -m cctv.lake status
+uv run python -m cctv.lake history
+uv run python -m cctv.lake query 'SELECT * FROM "bangkok_cctv"."gold"."v_wet_vs_dry_summary"'
+uv run python -m cctv.lake timetravel gold.rain_effect --snapshot 23
 ```
 
-Order: `inventory → audit → detect → weather → osm → daylight → rain → dna → shocks → insights → charts → mart`.
-`cctv.audit` detects blank/whiteout and watermark-frozen frames before `rain`, and detects `|z| ≥ 2.5` traffic shocks afterward.
+Order: `cameras → labels → inventory → audit → detect → weather → osm → daylight → longdo → rain → dna → shocks → insights → longdo_val → mart → views → export → charts`.
+`cctv.audit` detects blank/whiteout and watermark-frozen frames before `rain`, and detects `|z| ≥ 2.5` traffic shocks afterward. `export` syncs the compact Gold tables (~4.5 MB) to `data/processed/` so the Streamlit Community Cloud dashboard works without needing `data/lake/`.
 `cctv.dna` clusters camera rhythms into 3 Traffic DNA archetypes (`k=3`); `cctv.insights` runs rain-vulnerability DiD, AM↔PM tidal asymmetry, and Mantel spatial spillover tests.
 `cctv.mart` joins everything into `data/processed/dashboard/` for the dashboard.
 

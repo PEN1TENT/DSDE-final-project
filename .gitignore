@@ -21,6 +21,8 @@ data/processed/*
 !data/processed/l640/
 data/processed/l640/*
 !data/processed/l640/rain_effect.csv
+# DuckLake catalog metadata & lakehouse parquet files stay out of git (rebuilt by pipeline)
+data/lake/
 # secret per-person keys and the homelab bundle (holds keys + images) never go in git
 data/labels/tokens.csv
 deploy/build/
