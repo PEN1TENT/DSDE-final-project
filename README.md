@@ -121,3 +121,17 @@ effect or peak hour), rain vs congestion (with confidence intervals; wet vs dry 
 daylight), road context (OpenStreetMap), traffic DNA (clusters & OSM validation), vulnerability & corridors
 (rain DiD, tidal pairs, spatial links), anomalies & CCTV audit (feed health, morning whiteouts, shocks),
 and a camera explorer that shows the raw image for any snapshot. Sidebar filters: dates, weekday/weekend, light phase, road class.
+
+Live Streamlit Cloud URL: https://dsde-final-project-fuzcgxztsjboujcx2xfph3.streamlit.app/
+
+## Team & Presentation (Group Jarn Touz)
+
+See [`reports/slides/PRESENTATION_SCOPE.md`](reports/slides/PRESENTATION_SCOPE.md) for the 5-part 15-minute presentation breakdown, slide deck (`reports/slides/slides.pdf` / `slides.pptx`), and live dashboard demo script.
+
+| Part | Member | Scope |
+|---|---|---|
+| Part 1 | `[Member 1]` | Problem, Data Sources & PyDuckLake Medallion DE |
+| Part 2 | `[Member 2]` | YOLO11-L Detection, 1,000-Frame Golden Set & Statistical Method |
+| Part 3 | `[Member 3]` | City Rhythms, Traffic DNA (`k=3` + Method) & Heavy-Rain Impact |
+| Part 4 | `[Member 4]` | Rain Vulnerability DiD, Tidal Corridors, Spillover & Longdo Validation |
+| Part 5 | `[Member 5]` | Live 8-Tab BI Dashboard Demo, Limitations & Summary |

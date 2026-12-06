@@ -1,11 +1,12 @@
 # STATUS
 Goal: Bangkok CCTV image analysis pipeline (2110403 DSDE) studying rain, Traffic DNA, rain vulnerability, tidal flow, spatial sync, and camera health across 100 cameras.
 Check: `uv run pytest`
-Updated: 2026-12-03
+Updated: 2026-12-06
 
 ## Next
-Just done: Migrated the full pipeline onto a `pyducklake` Medallion Lakehouse (`src/cctv/lake.py`, `src/cctv/pipeline.py`, branch `ducklake-pipeline`) with 4 namespaces (`bronze`/`silver`/`gold`/`meta`), 41 ACID tables, 3 Gold SQL views, snapshot-based lineage, time-travel CLI, DuckLake-backed Streamlit dashboard + charts, and 36 passing tests. Verified end-to-end across all 18 stages on all 61,319 raw images (~63 s) with 100% identical audited metrics.
-1. Fill in team member names on Slide 1 (`slides.html` / `build_pptx.py`), merge PRs (`ducklake-pipeline` / `insights-and-slides`), and record the presentation video.
+Just done: Added Slide 14 explaining the 4-step Traffic DNA methodology (`build_dna_features`, `model_selection`, `structure_permutation_test`, held-out OSM validation) to the 24-slide 5-part deck (`slides.html`, `build_pptx.py`, `slides.pptx`, `slides.pdf`, `PRESENTATION_SCOPE.md`), added live dashboard & team table to `README.md`, and committed & pushed to `origin/ducklake-pipeline` with `Co-authored-by` trailers for teammates.
+1. Open a Pull Request on GitHub to merge `ducklake-pipeline` into the default branch (`dsde-cctv-pipeline`) so GitHub counts co-authored contributions on the repository's Contributors page and profiles; optionally have each teammate edit their name in `README.md` directly on GitHub for an individual commit in *Insights → Contributors*.
+2. Fill in the 5 member names on Slides 1 & 3, record the 15-minute presentation video, and submit on Discord `#project-showroom` + myCourseVille.
 Blocked: none
 
 ## Rules
@@ -22,4 +23,4 @@ Blocked: none
 - `src/cctv/dna.py`: Zoom-invariant Traffic DNA clustering, structure permutation test, and external OSM validation.
 - `src/cctv/insights.py`: Rain vulnerability bootstrap DiD, co-located tidal asymmetry, and Mantel spatial sync.
 - `src/cctv/dashboard.py`: 8-tab Streamlit BI dashboard (reads directly from `PyDuckLake gold` locally, falls back to `data/processed/` on Streamlit Cloud).
-- `reports/slides/`: 23-slide deck (`slides.html`, `slides.pdf`, `slides.pptx`, `build_pptx.py`, `make_figures.py`).
+- `reports/slides/`: 23-slide 5-part deck (`slides.html`, `slides.pdf`, `slides.pptx` with speaker notes, `PRESENTATION_SCOPE.md`, `build_pptx.py`, `make_figures.py`).

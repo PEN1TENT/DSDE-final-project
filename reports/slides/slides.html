@@ -9,56 +9,64 @@
   :root {
     --ink: #0b0b0b; --ink2: #52514e; --muted: #8a8984; --line: #e4e3df;
     --surface: #fcfcfb; --card: #f3f2ee; --blue: #2a78d6; --orange: #eb6834; --aqua: #1baf7a;
+    --purple: #6b46c1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #777; }
   body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
   .slide {
     width: 1280px; height: 720px; background: var(--surface); position: relative;
-    padding: 52px 72px 46px; overflow: hidden; page-break-after: always; break-after: page;
+    padding: 48px 72px 52px; overflow: hidden; page-break-after: always; break-after: page;
     margin: 0 auto 24px; display: flex; flex-direction: column;
   }
   @media print { html, body { background: none; } .slide { margin: 0; } }
-  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .kicker { font-size: 14.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
   h1 { font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
-  h2 { font-size: 31px; line-height: 1.2; font-weight: 700; margin-bottom: 22px; letter-spacing: -.01em; }
-  h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
-  p, li { font-size: 19.5px; line-height: 1.44; color: var(--ink2); }
+  h2 { font-size: 30px; line-height: 1.2; font-weight: 700; margin-bottom: 20px; letter-spacing: -.01em; }
+  h3 { font-size: 18.5px; font-weight: 700; margin-bottom: 6px; }
+  p, li { font-size: 19px; line-height: 1.44; color: var(--ink2); }
   ul { padding-left: 24px; }
   li { margin-bottom: 10px; }
   li::marker { color: var(--muted); }
   b, strong { color: var(--ink); }
   .num { font-variant-numeric: tabular-nums; }
-  .page { position: absolute; right: 40px; bottom: 20px; font-size: 13px; color: var(--muted); }
-  .foot { position: absolute; left: 72px; bottom: 20px; font-size: 13px; color: var(--muted); }
+  .page { position: absolute; right: 44px; bottom: 18px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .foot { position: absolute; left: 72px; bottom: 18px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+  .foot b { color: var(--ink2); font-weight: 600; }
   .row { display: flex; gap: 36px; flex: 1; min-height: 0; }
   .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .fig { width: 100%; height: 100%; object-fit: contain; object-position: center top; min-height: 0; }
   .figbox { flex: 1; min-height: 0; display: flex; }
-  .cap { font-size: 14px; color: var(--muted); margin-top: 6px; }
-  .card { background: var(--card); border-radius: 12px; padding: 18px 22px; }
-  .stats { display: flex; gap: 18px; margin-bottom: 24px; }
+  .cap { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .card { background: var(--card); border-radius: 12px; padding: 16px 20px; }
+  .stats { display: flex; gap: 18px; margin-bottom: 22px; }
   .stat { flex: 1; background: var(--card); border-radius: 12px; padding: 16px 20px; }
   .stat .v { font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   .stat .l { font-size: 14.5px; color: var(--ink2); margin-top: 3px; line-height: 1.35; }
-  table { border-collapse: collapse; width: 100%; font-size: 16.5px; }
-  th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); }
-  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink2); vertical-align: top; line-height: 1.35; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); color: var(--ink2); vertical-align: top; line-height: 1.35; }
   td:first-child { color: var(--ink); font-weight: 600; }
-  code { font-family: "SF Mono", Menlo, monospace; font-size: .86em; background: #ecebe6; padding: 1px 6px; border-radius: 4px; color: var(--ink); }
-  .pill { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #e3edf9; color: var(--blue); margin-right: 6px; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: .85em; background: #ecebe6; padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #e3edf9; color: var(--blue); margin-right: 6px; white-space: nowrap; }
   .pill.o { background: #fbe9e1; color: #c24f1f; }
   .pill.g { background: #ddf3ea; color: #12875d; }
-  .big { font-size: 64px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .pill.p { background: #efe9fa; color: #5b3aa8; }
+  .pill.n { background: #e9e8e3; color: #3a3936; }
+
+  /* roadmap table */
+  .roadmap td { padding: 13px 12px 13px 0; font-size: 16px; vertical-align: middle; }
+  .roadmap th { padding-bottom: 10px; }
+  .roadmap .who { font-family: "SF Mono", Menlo, monospace; font-size: 13.5px; color: var(--ink); background: var(--card); padding: 3px 8px; border-radius: 6px; display: inline-block; }
 
   /* wide 2-panel chart + 3 takeaway cards */
-  .wide-h2 { margin-bottom: 12px; font-size: 29px; }
+  .wide-h2 { margin-bottom: 10px; font-size: 28px; }
   .widefig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
   .widefig img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; flex: 0 0 auto; }
-  .takeaways .card { padding: 14px 18px; }
-  .takeaways .card h3 { font-size: 16px; margin-bottom: 4px; }
-  .takeaways .card p { font-size: 14.5px; line-height: 1.38; }
+  .takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; flex: 0 0 auto; }
+  .takeaways .card { padding: 13px 17px; }
+  .takeaways .card h3 { font-size: 15.5px; margin-bottom: 4px; }
+  .takeaways .card p { font-size: 14px; line-height: 1.36; }
 
   /* title */
   .title { background: #10161f; color: #fff; justify-content: center; padding: 72px 88px; }
@@ -72,39 +80,53 @@
   .title .strip img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
   .title .inner { max-width: 760px; }
 
-  /* section divider */
-  .divider { background: #10161f; justify-content: center; }
-  .divider h1 { color: #fff; font-size: 48px; }
-  .divider p { color: #b9c2cf; margin-top: 14px; font-size: 22px; max-width: 900px; }
-  .divider .kicker { color: #7fb2ef; }
-  .divider .page { color: #6b778a; }
-
   /* architecture diagram */
-  .arch { display: grid; grid-template-columns: 210px 32px 1fr 32px 210px; align-items: stretch; flex: 1; min-height: 0; }
-  .lane { display: flex; flex-direction: column; gap: 9px; }
-  .lane-t { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
-  .box { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.28; color: var(--ink2); }
-  .box b { display: block; font-size: 15.5px; color: var(--ink); margin-bottom: 1px; }
+  .arch { display: grid; grid-template-columns: 205px 28px 1fr 28px 215px; align-items: stretch; flex: 1; min-height: 0; }
+  .lane { display: flex; flex-direction: column; gap: 8px; }
+  .lane-t { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+  .box { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; line-height: 1.32; color: var(--ink2); }
+  .box b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 3px; }
   .box.src { border-color: #b8d1f0; background: #f2f7fd; }
   .box.de { border-color: #c7e9da; background: #f1faf6; }
   .box.ds { border-color: #f4cdbd; background: #fdf4f0; }
   .box.bi { border-color: #d6c8f0; background: #f6f2fd; }
-  .lane > .box.src { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  .de-grid { flex: 1; grid-auto-rows: 1fr; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .arrow { display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--muted); }
-  .orch { margin-top: 9px; border: 1.5px dashed var(--aqua); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; color: #12875d; }
-  .flow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px; color: var(--ink2); margin-top: 6px; }
-  .flow span { background: #fff; border: 1px solid #c7e9da; padding: 2px 6px; border-radius: 5px; }
+  .box.meta { border-color: #d9d6ce; background: #f6f5f1; }
+  .lane > .box.src { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 7px 12px; }
+  .de-grid { flex: 1; grid-auto-rows: 1fr; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .arrow { display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--muted); }
+  .orch { margin-top: 8px; border: 1.5px dashed var(--aqua); border-radius: 10px; padding: 9px 12px; font-size: 13px; color: #12875d; }
+  .flow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink2); margin-top: 6px; }
+  .flow span { background: #fff; border: 1px solid #c7e9da; padding: 2px 5.5px; border-radius: 5px; }
   .flow i { color: var(--muted); font-style: normal; }
 
-  .formula { font-family: "SF Mono", Menlo, monospace; font-size: 18px; background: #10161f; color: #e9eef5; padding: 18px 22px; border-radius: 10px; line-height: 1.6; margin: 6px 0 18px; }
+  .formula { font-family: "SF Mono", Menlo, monospace; font-size: 17.5px; background: #10161f; color: #e9eef5; padding: 18px 22px; border-radius: 10px; line-height: 1.6; margin: 6px 0 18px; }
   .formula em { color: #7fb2ef; font-style: normal; }
-  .callout { border-left: 4px solid var(--orange); padding: 10px 16px; background: #fdf4f0; border-radius: 0 10px 10px 0; font-size: 17.5px; color: var(--ink2); line-height: 1.42; }
+  .callout { border-left: 4px solid var(--orange); padding: 10px 16px; background: #fdf4f0; border-radius: 0 10px 10px 0; font-size: 17px; color: var(--ink2); line-height: 1.42; }
   .callout.b { border-color: var(--blue); background: #f2f7fd; }
   .shot { border-radius: 10px; border: 1px solid var(--line); width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+  /* 4-step method flow (Traffic DNA pipeline slide) */
+  .steps4 { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: stretch; margin-bottom: 18px; }
+  .step-card { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; display: flex; flex-direction: column; gap: 5px; }
+  .step-card.b { border-color: #b8d1f0; background: #f2f7fd; }
+  .step-card.g { border-color: #b7e4d0; background: #f1faf6; }
+  .step-card.o { border-color: #f4cdbd; background: #fdf4f0; }
+  .step-card.p { border-color: #d6c8f0; background: #f6f2fd; }
+  .step-card .st-k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .step-card .st-t { font-family: "SF Mono", Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .step-card ul { padding-left: 16px; margin-top: 2px; }
+  .step-card li { font-size: 13px; line-height: 1.34; margin-bottom: 4px; color: var(--ink2); }
+  .step-arr { display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--muted); font-weight: 700; }
+  .mini-tbl th { font-size: 11.5px; padding: 0 8px 6px 0; }
+  .mini-tbl td { font-size: 13.5px; padding: 6.5px 8px 6.5px 0; }
+  .mini-tbl tr.hl td { background: #e8f1fc; color: var(--ink); font-weight: 700; }
+  .mini-tbl tr.hl td:first-child { padding-left: 6px; border-radius: 4px 0 0 4px; }
+  .mini-tbl tr.hl td:last-child { border-radius: 0 4px 4px 0; }
 </style>
 </head>
 <body>
+
+<!-- ==================== PART 1: PROBLEM, DATA & PYDUCKLAKE DE (Slides 1-6) ==================== -->
 
 <!-- 1 Title -->
 <section class="slide title">
@@ -118,14 +140,14 @@
     <p style="margin-top:18px">A one-week study of 61,319 CCTV snapshots (60,053 audited) from 100 BMA traffic cameras</p>
     <div class="meta">
       <div><span>Group</span>Jarn Touz</div>
-      <div><span>Members</span>[name 1] · [name 2] · [name 3]<br>[name 4] · [name 5] · [name 6]</div>
+      <div><span>Members (5)</span>[Member 1] · [Member 2] · [Member 3]<br>[Member 4] · [Member 5]</div>
     </div>
   </div>
 </section>
 
 <!-- 2 Answer first -->
 <section class="slide">
-  <div class="kicker">The short answer</div>
+  <div class="kicker">Part 1 · The short answer</div>
   <h2>Heavy rain adds +5.6 pts of vehicles — and auditing the feeds unlocks 5 insights</h2>
   <div class="stats">
     <div class="stat"><div class="v num">+5.6 pts</div><div class="l">heavy rain (&gt;5 mm/h) vs dry hours, same camera &amp; hour</div></div>
@@ -136,17 +158,65 @@
   <ul>
     <li><b>Traffic DNA (k=3)</b> splits Bangkok into all-day retail (n=44), morning-commute arterial (n=43), and evening-peak office (n=13) cameras (bootstrap ARI 0.92, OSM p = 0.011).</li>
     <li><b>Only heavy rain in the same hour</b> raises counts (+6.6% vs +1.0% dry); signalized intersections (+10.1 pts) and surface roads (+6.6 pts) absorb the hit.</li>
-    <li><b>Trustworthy counts first:</b> 1,000 hand labels calibrated the detector, and feed audit isolated Monday 31 Aug's citywide evening anomaly (−17.8%).</li>
+    <li><b>Trustworthy counts first:</b> 1,000 hand labels calibrated the detector, and Longdo GPS probes prove Monday 31 Aug's evening dip (−17.8%) is wet-night glare.</li>
   </ul>
+  <div class="foot"><b>Part 1 / 5</b> · Problem, Data &amp; PyDuckLake DE</div>
   <div class="page">2</div>
 </section>
 
-<!-- 3 Data -->
+<!-- 3 Presentation Roadmap (5 Parts) -->
 <section class="slide">
-  <div class="kicker">1 · Data</div>
+  <div class="kicker">Part 1 · Presentation roadmap (15 min)</div>
+  <h2>Five balanced parts — every teammate owns one stage of the workflow</h2>
+  <table class="roadmap">
+    <tr><th style="width:105px">Part</th><th style="width:140px">Presenter</th><th style="width:120px">Slides</th><th style="width:85px">Time</th><th>Scope &amp; key deliverables</th></tr>
+    <tr>
+      <td><span class="pill">Part 1</span></td>
+      <td><span class="who">[Member 1]</span></td>
+      <td>Slides 1–6</td>
+      <td class="num">~3:00</td>
+      <td><b>Problem, Data &amp; Lakehouse DE</b> — headline answer, 5 sources (3 APIs + Playwright), PyDuckLake Medallion DAG &amp; feed audit</td>
+    </tr>
+    <tr>
+      <td><span class="pill g">Part 2</span></td>
+      <td><span class="who">[Member 2]</span></td>
+      <td>Slides 7–10</td>
+      <td class="num">~3:00</td>
+      <td><b>CV, Calibration &amp; Statistical Method</b> — YOLO11-L detections, 1,000 hand labels, cross-fitted calibration &amp; zoom-free inference</td>
+    </tr>
+    <tr>
+      <td><span class="pill o">Part 3</span></td>
+      <td><span class="who">[Member 3]</span></td>
+      <td>Slides 11–17</td>
+      <td class="num">~3:00</td>
+      <td><b>City Rhythms, Traffic DNA &amp; Rain Impact</b> — weekday/weekend split, k=3 DNA + methodology, +5.6 pts heavy rain &amp; LODO checks</td>
+    </tr>
+    <tr>
+      <td><span class="pill p">Part 4</span></td>
+      <td><span class="who">[Member 4]</span></td>
+      <td>Slides 18–21</td>
+      <td class="num">~3:00</td>
+      <td><b>Spatial, Tidal &amp; Longdo Validation</b> — rain vulnerability DiD, 7/21 tidal pairs, ≤1 km spillover, 262 shocks &amp; Longdo probes</td>
+    </tr>
+    <tr>
+      <td><span class="pill n">Part 5</span></td>
+      <td><span class="who">[Member 5]</span></td>
+      <td>Slides 22–24</td>
+      <td class="num">~3:00</td>
+      <td><b>Live BI Dashboard Demo &amp; Wrap-Up</b> — 1:45 live walkthrough of 8-tab Streamlit app (PyDuckLake / Cloud), limits &amp; summary</td>
+    </tr>
+  </table>
+  <div class="callout b" style="margin-top:16px; font-size:15.5px">Detailed speaker script, pacing and demo checklist: <code>reports/slides/PRESENTATION_SCOPE.md</code> (target total: 14:30–15:00).</div>
+  <div class="foot"><b>Part 1 / 5</b> · Problem, Data &amp; PyDuckLake DE</div>
+  <div class="page">3</div>
+</section>
+
+<!-- 4 Data -->
+<section class="slide">
+  <div class="kicker">Part 1 · Data sources</div>
   <h2>One CCTV dataset plus four outside sources (3 APIs + Playwright) &amp; labels</h2>
   <table>
-    <tr><th style="width:225px">Source</th><th style="width:205px">How we got it</th><th>What it adds</th></tr>
+    <tr><th style="width:220px">Source</th><th style="width:200px">How we got it</th><th>What it adds</th></tr>
     <tr><td>BMA CCTV images</td><td>Provided (scraped)</td><td>100 cameras, 25–31 Aug 2026, 61,319 raw → 60,053 audited snapshots (~1 / 10 min, 352×288 px)</td></tr>
     <tr><td>Longdo Traffic</td><td>Playwright (headless)</td><td>Interactive SPA road events + 2026 archive (416 BKK study-week events, 228 accidents) &amp; 5-min Bangkok Traffic Index</td></tr>
     <tr><td>Open-Meteo archive</td><td>REST API</td><td>Hourly modelled rainfall at each camera's coordinates → rain level per snapshot (lag 0, 1 h, 2 h)</td></tr>
@@ -154,14 +224,15 @@
     <tr><td>sunrise-sunset.org</td><td>REST API</td><td>Sunrise, sunset, civil twilight per day → day / twilight / night label per snapshot</td></tr>
     <tr><td>Team hand labels</td><td>Our labelling web app</td><td>1,000 frames counted by 5 people (199 counted twice) → ground truth for detector selection &amp; calibration</td></tr>
   </table>
-  <p style="margin-top:14px; font-size:16.5px">All external responses &amp; Playwright caches live in <code>data/raw/external/</code>, so the 14-step pipeline re-runs offline.</p>
-  <div class="page">3</div>
+  <p style="margin-top:14px; font-size:16px">All external responses &amp; Playwright caches live in <code>data/raw/external/</code>, so the 18-step <b>PyDuckLake</b> pipeline re-runs fully offline.</p>
+  <div class="foot"><b>Part 1 / 5</b> · Problem, Data &amp; PyDuckLake DE</div>
+  <div class="page">4</div>
 </section>
 
-<!-- 4 Architecture -->
+<!-- 5 Architecture -->
 <section class="slide">
-  <div class="kicker">2 · How the components connect</div>
-  <h2 style="margin-bottom:14px">From raw images to insight models &amp; an 8-tab dashboard in one command</h2>
+  <div class="kicker">Part 1 · System architecture (PyDuckLake Medallion Lakehouse)</div>
+  <h2 style="margin-bottom:14px">From raw JPEGs to ACID lakehouse tables, models &amp; a live dashboard</h2>
   <div class="arch">
     <div class="lane">
       <div class="lane-t">Sources</div>
@@ -169,70 +240,73 @@
       <div class="box src"><b>Longdo Traffic</b>Playwright events &amp; index</div>
       <div class="box src"><b>Open-Meteo &amp; sun</b>hourly rain &amp; light phase</div>
       <div class="box src"><b>OpenStreetMap</b>roads, signals, POIs</div>
-      <div class="box src"><b>Hand labels</b>1,000 frames</div>
+      <div class="box src"><b>Hand labels</b>1,000 frames (5 people)</div>
     </div>
     <div class="arrow">→</div>
     <div class="lane">
-      <div class="lane-t">Component 1 · Data engineering &nbsp;<span style="color:#c24f1f">· Component 2 · Data science</span></div>
+      <div class="lane-t">Component 1 · PyDuckLake DE &nbsp;<span style="color:#c24f1f">· Component 2 · Data Science</span></div>
       <div class="de-grid">
-        <div class="box de"><b>inventory &amp; audit</b>timestamps, blank/whiteout &amp; watermark-frozen feed check</div>
-        <div class="box de"><b>detect</b>YOLO11-L vehicle boxes &amp; counts per class</div>
-        <div class="box de"><b>weather · osm · daylight · longdo</b>3 APIs + Playwright SPA scrape, cache &amp; join</div>
-        <div class="box de"><b>mart</b>clean parquet tables for dashboard &amp; insights</div>
-        <div class="box ds"><b>bake-off &amp; rain</b>calibration, excess over usual, DiD &amp; LODO checks</div>
-        <div class="box ds"><b>dna · shocks · insights · longdo_val</b>clustering, shocks, tidal, Mantel &amp; Longdo validation</div>
+        <div class="box de"><b>Bronze · Raw &amp; External (13 tables)</b>cameras · labels · inventory · YOLO11-L detect · weather · osm · daylight · longdo</div>
+        <div class="box de"><b>Silver · Audited Core (2 tables)</b>2-stage feed audit (blank + frozen) · calibrated 60,053 rain snapshots</div>
+        <div class="box ds"><b>Gold · Analytics &amp; BI (25 tables + 3 views)</b>Traffic DNA · shocks · rain DiD · tidal · Mantel · Longdo validation · BI mart</div>
+        <div class="box meta"><b>Meta · Lineage &amp; Export (1 table)</b><code>meta.pipeline_runs</code> ACID snapshots · time travel · 4.5 MB Cloud export</div>
       </div>
-      <div class="orch"><b>cctv.pipeline</b> runs 14 incremental steps in order and skips any whose outputs are newer than their inputs
-        <div class="flow"><span>inventory</span><i>→</i><span>audit</span><i>→</i><span>detect</span><i>→</i><span>weather</span><i>→</i><span>osm</span><i>→</i><span>daylight</span><i>→</i><span>longdo</span><i>→</i><span>rain</span><i>→</i><span>dna</span><i>→</i><span>shocks</span><i>→</i><span>insights</span><i>→</i><span>longdo_val</span><i>→</i><span>charts</span><i>→</i><span>mart</span></div>
+      <div class="orch"><b>cctv.pipeline</b> runs an 18-step Medallion DAG in <code>data/lake/catalog.duckdb</code> and skips unchanged stages via DuckLake lineage
+        <div class="flow"><span>cameras</span><i>→</i><span>labels</span><i>→</i><span>inventory</span><i>→</i><span>audit</span><i>→</i><span>detect</span><i>→</i><span>weather</span><i>→</i><span>osm</span><i>→</i><span>daylight</span><i>→</i><span>longdo</span><i>→</i><span>rain</span><i>→</i><span>dna</span><i>→</i><span>shocks</span><i>→</i><span>insights</span><i>→</i><span>longdo_val</span><i>→</i><span>mart</span><i>→</i><span>views</span><i>→</i><span>export</span><i>→</i><span>charts</span></div>
       </div>
     </div>
     <div class="arrow">→</div>
     <div class="lane">
       <div class="lane-t">Component 3 &amp; 4</div>
-      <div class="box bi" style="flex:1"><b>8-tab Streamlit dashboard</b>overview · map · rain · OSM · DNA · corridors · audit · explorer</div>
-      <div class="box bi" style="flex:1"><b>Insights</b>9 figures + report: DNA, rain DiD, tidal, spillover, shocks &amp; Longdo</div>
+      <div class="box bi" style="flex:1"><b>8-tab Streamlit BI</b>reads <code>PyDuckLake gold</code> locally &amp; synced parquet on Streamlit Cloud</div>
+      <div class="box bi" style="flex:1"><b>Insights &amp; SQL views</b>9 figures + 3 Gold SQL views + report: DNA, DiD, tidal, spillover &amp; Longdo</div>
     </div>
   </div>
-  <div class="page">4</div>
-</section>
-
-<!-- 5 DE -->
-<section class="slide">
-  <div class="kicker">Component 1 · Data engineering &amp; feed audit</div>
-  <h2>Two-stage image auditing catches corrupted feeds missed by MD5 hashes</h2>
-  <div class="row">
-    <div class="col">
-      <ul>
-        <li><b>Timestamps</b> parsed from the filename, then EXIF; camera/hour cells with <b>&lt; 3 snapshots</b> dropped.</li>
-        <li><b>Stage-1 Feed Audit</b> removed <b>1,086 bad frames</b> from 61,319: <b>507 blank</b> (504 morning whiteouts) + <b>579 frozen</b> whose moving watermark tricked MD5 (center MAD &lt; 1.0).</li>
-        <li><b>Audit payoff:</b> cleaned heavy-rain gap strengthens from <b>+3.7 → +5.6 pts</b>, DNA ARI improves <b>0.85 → 0.92</b>, and Camera 206's weekend slump corrects cleanly (95 frozen frames dropped).</li>
-        <li><b>Outside data</b> combines 3 REST/Overpass APIs plus a headless <b>Playwright</b> scraper for Longdo Traffic road incidents &amp; 5-min Bangkok Traffic Index.</li>
-      </ul>
-    </div>
-    <div class="col" style="gap:14px">
-      <div class="card"><h3>Reproducible</h3><p style="font-size:16.5px"><code>uv run python -m cctv.pipeline</code> runs the 14-step DAG and rebuilds only what is out of date; <code>--dry-run</code> previews the plan.</p></div>
-      <div class="card"><h3>Resumable detection</h3><p style="font-size:16.5px">YOLO runs at ~10 images/s on an Apple GPU and resumes from checkpoints cleanly.</p></div>
-      <div class="card"><h3>Tested (32 tests)</h3><p style="font-size:16.5px">32 pytest tests cover timestamps, OSM, daylight, Playwright Longdo parsing, DNA stability, blank/frozen detection, shocks, DiD, tidal flips &amp; Mantel sync.</p></div>
-    </div>
-  </div>
+  <div class="foot"><b>Part 1 / 5</b> · Problem, Data &amp; PyDuckLake DE</div>
   <div class="page">5</div>
 </section>
 
-<!-- 6 Detection examples -->
+<!-- 6 DE -->
 <section class="slide">
-  <div class="kicker">Component 1 · From pixels to counts</div>
+  <div class="kicker">Part 1 · Component 1 · Data engineering &amp; feed audit</div>
+  <h2>Two-stage image auditing + PyDuckLake lakehouse ensure trustworthy data</h2>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li><b>Timestamps</b> parsed from filename, then EXIF; camera/hour cells with <b>&lt; 3 snapshots</b> dropped.</li>
+        <li><b>Stage-1 Feed Audit</b> removed <b>1,086 bad frames</b> from 61,319: <b>507 blank</b> (504 morning whiteouts) + <b>579 frozen</b> whose moving watermark tricked MD5 (center MAD &lt; 1.0).</li>
+        <li><b>Audit payoff:</b> heavy-rain gap sharpens from <b>+3.7 → +5.6 pts</b>, DNA ARI improves <b>0.85 → 0.92</b>, and Cam 206's weekend slump corrects (95 frozen frames removed).</li>
+        <li><b>Outside data</b> fuses 3 REST/Overpass APIs + headless <b>Playwright</b> Longdo scraper directly into Bronze tables.</li>
+      </ul>
+    </div>
+    <div class="col" style="gap:13px">
+      <div class="card"><h3>PyDuckLake Medallion Lakehouse</h3><p style="font-size:15.5px">4 namespaces (<code>bronze</code>/<code>silver</code>/<code>gold</code>/<code>meta</code>), <b>41 ACID tables</b>, <b>3 Gold SQL views</b>, atomic commits &amp; <code>cctv.lake timetravel</code> CLI.</p></div>
+      <div class="card"><h3>18-step incremental DAG (~63 s cold)</h3><p style="font-size:15.5px"><code>uv run python -m cctv.pipeline</code> tracks snapshot lineage in <code>meta.pipeline_runs</code>; <code>--dry-run</code> previews, YOLO resumes cleanly.</p></div>
+      <div class="card"><h3>Tested (36 pytest tests)</h3><p style="font-size:15.5px">Covers timestamps, OSM, daylight, Playwright Longdo, blank/frozen audit, DNA, shocks, DiD, tidal, Mantel &amp; DuckLake ACID/time travel.</p></div>
+    </div>
+  </div>
+  <div class="foot"><b>Part 1 / 5</b> · Problem, Data &amp; PyDuckLake DE</div>
+  <div class="page">6</div>
+</section>
+
+<!-- ==================== PART 2: CV, CALIBRATION & STATISTICAL METHOD (Slides 7-10) ==================== -->
+
+<!-- 7 Detection examples -->
+<section class="slide">
+  <div class="kicker">Part 2 · Component 1→2 · From pixels to counts</div>
   <h2>YOLO11 turns each frame into vehicle counts by class</h2>
   <div class="row" style="gap:28px">
     <div class="col"><div class="figbox"><img class="fig" src="fig/frame_dry_day.png" alt="Detections on a dry morning frame"></div><div class="cap">Dry morning, 31 Aug 09:10</div></div>
     <div class="col"><div class="figbox"><img class="fig" src="fig/frame_wet_night.png" alt="Detections on a wet evening frame"></div><div class="cap">Wet evening, 28 Aug 19:25: glare and reflections make misses more likely</div></div>
   </div>
   <p style="font-size:15px; margin-top:8px"><span class="pill">car</span><span class="pill g">truck</span><span class="pill o">motorcycle</span> Boxes shown at confidence ≥ 0.25 for readability; counting uses 0.05.</p>
-  <div class="page">6</div>
+  <div class="foot"><b>Part 2 / 5</b> · CV, Calibration &amp; Statistical Method</div>
+  <div class="page">7</div>
 </section>
 
-<!-- 7 Golden set -->
+<!-- 8 Golden set -->
 <section class="slide">
-  <div class="kicker">Component 2 · How good are the counts?</div>
+  <div class="kicker">Part 2 · Component 2 · How good are the counts?</div>
   <h2>We counted 1,000 frames by hand to measure the detector</h2>
   <div class="row">
     <div class="col">
@@ -249,12 +323,13 @@
       <div class="stat"><div class="v num">4.9</div><div class="l">vehicles: MAE of the chosen detector</div></div>
     </div>
   </div>
-  <div class="page">7</div>
+  <div class="foot"><b>Part 2 / 5</b> · CV, Calibration &amp; Statistical Method</div>
+  <div class="page">8</div>
 </section>
 
-<!-- 8 Detector error -->
+<!-- 9 Detector error -->
 <section class="slide">
-  <div class="kicker">Component 2 · Detector bake-off and calibration</div>
+  <div class="kicker">Part 2 · Component 2 · Detector bake-off and calibration</div>
   <h2>The first detector missed 63% of vehicles, worst at night in rain</h2>
   <div class="row">
     <div class="col" style="flex:1.35"><div class="figbox"><img class="fig" src="../figures/detector_error.png" alt="Model count divided by hand count by condition"></div></div>
@@ -265,15 +340,16 @@
         <li><b>Calibration</b>: per condition (day/evening/late × wet/dry) and class, scale by hand ÷ model.</li>
         <li>Bars are <b>cross-fitted</b>: each person's frames are corrected with factors from everyone else.</li>
       </ul>
-      <div class="callout" style="font-size:16px">Late wet hours (34 frames) stay unreliable. No headline number depends on them: raw counts give the same result.</div>
+      <div class="callout" style="font-size:15.5px">Late wet hours (34 frames) stay unreliable. No headline number depends on them: raw counts give the same result.</div>
     </div>
   </div>
-  <div class="page">8</div>
+  <div class="foot"><b>Part 2 / 5</b> · CV, Calibration &amp; Statistical Method</div>
+  <div class="page">9</div>
 </section>
 
-<!-- 9 Method -->
+<!-- 10 Method -->
 <section class="slide">
-  <div class="kicker">Component 2 · Analysis method</div>
+  <div class="kicker">Part 2 · Component 2 · Analysis method</div>
   <h2>Compare each snapshot with what is usual for that camera and hour</h2>
   <div class="formula">excess = log(1 + count) − mean log(1 + count) in <em>(camera, hour, weekday/weekend)</em><br>exp(excess) − 1 ≈ “% above usual”</div>
   <div class="row" style="gap:24px">
@@ -281,20 +357,15 @@
     <div class="card col"><h3>Rain levels &amp; timing</h3><p style="font-size:16.5px">dry · light 0.1–2 · moderate 2–5 · heavy &gt;5 mm/h, tested at lag 0 h, 1 h earlier, and 2 h earlier across OSM &amp; DNA groups.</p></div>
     <div class="card col"><h3>Honest uncertainty</h3><p style="font-size:16.5px">2,000 camera-day cluster bootstraps (for rain &amp; DiD), 5,000 tidal / 2,000 Mantel &amp; day-block permutations, and Benjamini-Hochberg FDR.</p></div>
   </div>
-  <div class="page">9</div>
-</section>
-
-<!-- 10 Divider -->
-<section class="slide divider">
-  <div class="kicker">Component 4</div>
-  <h1>What we found</h1>
-  <p>Traffic DNA archetypes, rain impact &amp; road vulnerability, tidal corridors, spatial spillover, and anomaly audit.</p>
+  <div class="foot"><b>Part 2 / 5</b> · CV, Calibration &amp; Statistical Method</div>
   <div class="page">10</div>
 </section>
 
+<!-- ==================== PART 3: TRAFFIC RHYTHMS, DNA & RAIN IMPACT (Slides 11-16) ==================== -->
+
 <!-- 11 Patterns -->
 <section class="slide">
-  <div class="kicker">Traffic patterns</div>
+  <div class="kicker">Part 3 · Component 4 · Traffic patterns</div>
   <h2>Clear weekday rush hours; cars dominate what the cameras see</h2>
   <div class="row" style="gap:28px">
     <div class="col"><div class="figbox"><img class="fig" src="fig/hourly_profile.png" alt="Vehicles per frame by hour"></div>
@@ -302,18 +373,19 @@
     <div class="col"><div class="figbox"><img class="fig" src="fig/vehicle_mix.png" alt="Detected vehicles by class"></div>
       <p style="font-size:16px; margin-top:8px">Motorcycles are under-detected (small, often hidden), which is why calibration is done per class.</p></div>
   </div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
   <div class="page">11</div>
 </section>
 
 <!-- 12 Weekday vs weekend -->
 <section class="slide">
-  <div class="kicker">Traffic patterns · Weekday vs weekend</div>
+  <div class="kicker">Part 3 · Traffic patterns · Weekday vs weekend</div>
   <h2>Weekends empty the office districts, not the shopping areas</h2>
   <div class="row" style="gap:28px">
     <div class="col" style="flex:1.25"><div class="figbox"><img class="fig" src="fig/weekend_map.png" alt="Map of weekend traffic as a share of weekday traffic per camera"></div></div>
     <div class="col">
-      <div class="figbox" style="flex:0 0 auto; height:225px"><img class="fig" src="fig/weekend_by_mall.png" alt="Weekend share by number of malls nearby"></div>
-      <ul style="font-size:16px; margin-top:12px">
+      <div class="figbox" style="flex:0 0 auto; height:220px"><img class="fig" src="fig/weekend_by_mall.png" alt="Weekend share by number of malls nearby"></div>
+      <ul style="font-size:16px; margin-top:10px">
         <li>Weekends carry <b>22% less</b> traffic (13.1 vs 16.7 vehicles/frame). The 06–08 commute peak vanishes; middays match weekdays.</li>
         <li>Cameras with 3+ malls nearby keep <b>81%</b> vs <b>72%</b> with none (permutation <b>p = 0.005</b>).</li>
         <li>Narathiwas &amp; Sathorn offices keep <b>35–38%</b> and Chitralada <b>39%</b>; Phra Athit keeps <b>117%</b> and Pratunam <b>100%</b>.</li>
@@ -321,12 +393,13 @@
       <div class="callout b" style="font-size:14px">One weekend only. Compared hour by hour after removing 95 frozen frames on Cam 206.</div>
     </div>
   </div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
   <div class="page">12</div>
 </section>
 
-<!-- 13 NEW: Finding 1 - Traffic DNA -->
+<!-- 13 Finding 1 - Traffic DNA -->
 <section class="slide">
-  <div class="kicker">Finding 1 · Traffic DNA clustering</div>
+  <div class="kicker">Part 3 · Finding 1 · Traffic DNA clustering</div>
   <h2 class="wide-h2">Unsupervised rhythms split Bangkok into 3 distinct road archetypes</h2>
   <div class="widefig"><img src="../figures/traffic_dna.png" alt="Traffic DNA clusters and external OSM validation"></div>
   <div class="takeaways">
@@ -334,12 +407,85 @@
     <div class="card"><h3>Commute arterials (n=43 + 13)</h3><p><b>Morning arterials (n=43)</b> peak at 07–08 h (1.15×) in lower-POI corridors (2.58). <b>Evening/office (n=13)</b> surge 1.45× at PM near hospitals (1.92).</p></div>
     <div class="card"><h3>Validated structure &amp; land use</h3><p>k=3 structure is non-random (<b>R²=0.44, p=0.003, ARI=0.92</b>); held-out OSM <code>urban_core_pois</code> differs across clusters (<b>KW H=8.43, p=0.011</b>).</p></div>
   </div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
   <div class="page">13</div>
 </section>
 
-<!-- 14 Rain levels -->
+<!-- 14 Finding 1 (Method) - How Traffic DNA is Built & Validated -->
 <section class="slide">
-  <div class="kicker">Finding 2 · Rain level and timing</div>
+  <div class="kicker">Part 3 · Finding 1 (Method) · Inside Traffic DNA (<code>cctv.dna</code>)</div>
+  <h2 class="wide-h2">How Traffic DNA works: 6 zoom-free features → k=3 → permutation &amp; OSM proofs</h2>
+  <div class="steps4">
+    <div class="step-card b">
+      <div class="st-k">Step 1 · Features</div>
+      <div class="st-t">build_dna_features</div>
+      <ul>
+        <li>06–20 h calibrated hourly mean ÷ each camera's weekday mean (removes zoom).</li>
+        <li>6 ratios/camera: <code>am</code>, <code>midday</code>, <code>pm</code>, <code>night</code>, <code>weekend_keep</code>, <code>we_am_keep</code>.</li>
+        <li>Z-score standardized (100 × 6).</li>
+      </ul>
+    </div>
+    <div class="step-arr">→</div>
+    <div class="step-card g">
+      <div class="st-k">Step 2 · Clustering</div>
+      <div class="st-t">model_selection</div>
+      <ul>
+        <li>K-Means++ (<code>n_init=80</code>) evaluated across <code>k = 2..6</code>.</li>
+        <li><code>k = 3</code> peaks on <b>Silhouette (0.273)</b> &amp; <b>50× 85%-subsample ARI (0.919)</b>.</li>
+        <li>Deterministic labels via <code>assign_archetype_names</code>.</li>
+      </ul>
+    </div>
+    <div class="step-arr">→</div>
+    <div class="step-card o">
+      <div class="st-k">Step 3 · Null Test</div>
+      <div class="st-t">structure_permutation_test</div>
+      <ul>
+        <li>300 column-wise random shuffles + re-run K-Means++ (<code>k=3</code>).</li>
+        <li>Real <b>R² = 0.443</b> vs null 0.247 (<b>p = 0.0033</b>).</li>
+        <li>Real <b>Sil = 0.273</b> vs null 0.136 (<b>p = 0.0033</b>).</li>
+      </ul>
+    </div>
+    <div class="step-arr">→</div>
+    <div class="step-card p">
+      <div class="st-k">Step 4 · External</div>
+      <div class="st-t">Held-out OSM validation</div>
+      <ul>
+        <li><b>Zero leakage:</b> OSM POIs &amp; lat/lon never enter K-Means.</li>
+        <li>10,000-perm Kruskal-Wallis + BH FDR across 15 features.</li>
+        <li><code>urban_core_pois</code> <b>p = 0.011</b> (All-day vs Morning <b>p = 0.0024</b>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row" style="gap:28px; align-items:start">
+    <div class="col" style="flex:.92">
+      <h3 style="font-size:15.5px; margin-bottom:8px">Model selection across <code>k = 2..6</code> (<code>model_selection.csv</code>)</h3>
+      <table class="mini-tbl num">
+        <tr><th>k</th><th>Silhouette</th><th>R²</th><th>Boot ARI</th><th>Cluster sizes</th></tr>
+        <tr><td>2</td><td>0.235</td><td>0.248</td><td>0.591</td><td>55, 45</td></tr>
+        <tr class="hl"><td>3 ★</td><td>0.273</td><td>0.443</td><td>0.919</td><td>44, 43, 13</td></tr>
+        <tr><td>4</td><td>0.239</td><td>0.522</td><td>0.847</td><td>41, 27, 27, 5</td></tr>
+        <tr><td>5</td><td>0.204</td><td>0.577</td><td>0.627</td><td>27, 26, 23, 21, 3</td></tr>
+        <tr><td>6</td><td>0.238</td><td>0.622</td><td>0.592</td><td>33, 31, 15, 10, 8, 3</td></tr>
+      </table>
+    </div>
+    <div class="col" style="flex:1.18">
+      <h3 style="font-size:15.5px; margin-bottom:8px">What separates the 3 archetypes? (mean DNA centroids)</h3>
+      <table class="mini-tbl num">
+        <tr><th>Archetype (n)</th><th>AM</th><th>Mid</th><th>PM</th><th>Night</th><th>Wknd</th><th>WE AM</th></tr>
+        <tr><td><span style="color:#2a78d6">●</span> All-day retail (44)</td><td>0.92×</td><td><b>1.04×</b></td><td>1.10×</td><td>0.76×</td><td><b>86%</b></td><td><b>77%</b></td></tr>
+        <tr><td><span style="color:#eb6834">●</span> Evening office (13)</td><td>0.83×</td><td>0.82×</td><td><b>1.45×</b></td><td><b>1.10×</b></td><td>67%</td><td>54%</td></tr>
+        <tr><td><span style="color:#1baf7a">●</span> Morning arterial (43)</td><td><b>1.15×</b></td><td>0.95×</td><td>1.06×</td><td>0.53×</td><td>70%</td><td>51%</td></tr>
+      </table>
+      <div class="callout b" style="margin-top:12px; font-size:13.5px; padding:9px 13px"><b>Why this is rigorous:</b> K-Means sees <i>only</i> the 6 temporal ratios (1 row/camera). After clustering is locked, held-out OSM POIs prove the 3 behavioral groups match real urban land use.</div>
+    </div>
+  </div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
+  <div class="page">14</div>
+</section>
+
+<!-- 15 Finding 2 - Rain levels -->
+<section class="slide">
+  <div class="kicker">Part 3 · Finding 2 · Rain level and timing</div>
   <h2>Only heavy rain, in the same hour, comes with more vehicles</h2>
   <div class="row">
     <div class="col" style="flex:1.45"><div class="figbox"><img class="fig" src="../figures/rain_levels.png" alt="Percent vs usual by rain level"></div></div>
@@ -350,43 +496,48 @@
         <li>Rain <b>1 hour earlier</b>: −1.2% (zero). Traffic builds during the downpour, not after it.</li>
         <li>Heavy rain 2 h earlier (−4.9%, n=454) hints at clearing afterward.</li>
       </ul>
-      <div class="callout b" style="font-size:16px">Same conclusion without calibration: raw counts give +7.0% (+3.2 to +10.5%) for heavy rain.</div>
+      <div class="callout b" style="font-size:15.5px">Same conclusion without calibration: raw counts give +7.0% (+3.2 to +10.5%) for heavy rain.</div>
     </div>
   </div>
-  <div class="page">14</div>
-</section>
-
-<!-- 15 Time of day + LODO -->
-<section class="slide">
-  <div class="kicker">Finding 3 · Does it hold up?</div>
-  <h2>Heavy rain survives leaving out any day; wet evenings collapse to Mon 31 Aug</h2>
-  <div class="row" style="gap:28px">
-    <div class="col"><div class="figbox"><img class="fig" src="../figures/wet_dry_by_hour.png" alt="Wet vs dry by hour"></div>
-      <p style="font-size:16px; margin-top:6px">Wet and dry track each other until 18–20 h, where wet hours plunge — driven by 100% light-wet Mon 31 Aug evening (−17.8% vs usual).</p></div>
-    <div class="col"><div class="figbox"><img class="fig" src="../figures/leave_one_day_out.png" alt="Leave one day out"></div>
-      <p style="font-size:16px; margin-top:6px">Heavy rain stays <b>+4.3 to +6.9 pts</b> across all 7 drops. Dropping Mon 31 Aug flips wet evenings from <b>−6.5 to +3.0 pts</b>.</p></div>
-  </div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
   <div class="page">15</div>
 </section>
 
-<!-- 16 Map -->
+<!-- 16 Finding 3 - Time of day + LODO -->
 <section class="slide">
-  <div class="kicker">Finding 4 · Where</div>
+  <div class="kicker">Part 3 · Finding 3 · Does it hold up?</div>
+  <h2>Heavy rain survives leaving out any day; wet evenings collapse to Mon 31 Aug</h2>
+  <div class="row" style="gap:28px">
+    <div class="col"><div class="figbox"><img class="fig" src="../figures/wet_dry_by_hour.png" alt="Wet vs dry by hour"></div>
+      <p style="font-size:15.5px; margin-top:6px">Wet and dry track each other until 18–20 h, where wet hours plunge — driven by 100% light-wet Mon 31 Aug evening (−17.8% vs usual).</p></div>
+    <div class="col"><div class="figbox"><img class="fig" src="../figures/leave_one_day_out.png" alt="Leave one day out"></div>
+      <p style="font-size:15.5px; margin-top:6px">Heavy rain stays <b>+4.3 to +6.9 pts</b> across all 7 drops. Dropping Mon 31 Aug flips wet evenings from <b>−6.5 to +3.0 pts</b>.</p></div>
+  </div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
+  <div class="page">16</div>
+</section>
+
+<!-- 17 Finding 4 - Map -->
+<section class="slide">
+  <div class="kicker">Part 3 · Finding 4 · Where</div>
   <h2>Per camera, “any rain” looks negative because 85% of wet hours are light rain</h2>
   <div class="row">
     <div class="col" style="flex:1.3"><div class="figbox"><img class="fig" src="fig/camera_map.png" alt="Map of rain effect per camera"></div></div>
     <div class="col">
       <p style="font-size:18px; margin-bottom:14px">The map compares <b>all wet hours</b> with dry hours at each camera. Average: <b>−1.9%</b>, with <b>59 of 100 cameras</b> below zero.</p>
       <p style="font-size:18px; margin-bottom:14px">That is not a contradiction of +5.6 pts. Of 30,570 wet snapshots, <b>25,924 are light rain</b> (−1.0%) and only <b>445 are heavy</b> (+6.6%), so “any wet” blends away heavy storms.</p>
-      <div class="callout" style="font-size:16px">Lesson: rain impact depends nonlinearly on intensity — pooling light drizzle with downpours hides the congestion spike.</div>
+      <div class="callout" style="font-size:15.5px">Lesson: rain impact depends nonlinearly on intensity — pooling light drizzle with downpours hides the congestion spike.</div>
     </div>
   </div>
-  <div class="page">16</div>
+  <div class="foot"><b>Part 3 / 5</b> · City Rhythms, Traffic DNA &amp; Core Rain Impact</div>
+  <div class="page">17</div>
 </section>
 
-<!-- 17 NEW: Finding 5 - Infrastructure Rain Vulnerability (DiD) -->
+<!-- ==================== PART 4: VULNERABILITY, TIDAL, SPILLOVER & LONGDO (Slides 18-21) ==================== -->
+
+<!-- 18 Finding 5 - Infrastructure Rain Vulnerability (DiD) -->
 <section class="slide">
-  <div class="kicker">Finding 5 · Infrastructure rain vulnerability (DiD)</div>
+  <div class="kicker">Part 4 · Finding 5 · Infrastructure rain vulnerability (DiD)</div>
   <h2 class="wide-h2">Signalized intersections &amp; surface roads take 2× the heavy-rain hit</h2>
   <div class="widefig"><img src="../figures/rain_vulnerability.png" alt="Rain vulnerability DiD forest plot across OSM infrastructure splits"></div>
   <div class="takeaways">
@@ -394,25 +545,27 @@
     <div class="card"><h3>Nulls that protect rigor</h3><p>BTS/MRT proximity shows zero protection (<b>+5.8 vs +5.5 pts, p=0.958</b>); primary highways (+5.3) vs secondary roads (+7.0) do not differ (p=0.648).</p></div>
     <div class="card"><h3>DNA split &amp; statistical power</h3><p><b>Morning-commute arterials</b> spike +6.7 pts vs All-day retail +5.3 pts. Interaction DiD CIs cross zero (p=0.112, 0.157) with 445 heavy frames.</p></div>
   </div>
-  <div class="page">17</div>
+  <div class="foot"><b>Part 4 / 5</b> · Spatial Vulnerability, Tidal Corridors &amp; Longdo Validation</div>
+  <div class="page">18</div>
 </section>
 
-<!-- 18 NEW: Finding 6 - Tidal Flow -->
+<!-- 19 Finding 6 - Tidal Flow -->
 <section class="slide">
-  <div class="kicker">Finding 6 · Tidal flow &amp; directional asymmetry</div>
+  <div class="kicker">Part 4 · Finding 6 · Tidal flow &amp; directional asymmetry</div>
   <h2 class="wide-h2">Opposite-direction cameras reveal statistically significant reversible-lane corridors</h2>
   <div class="widefig"><img src="../figures/tidal_flow.png" alt="AM-to-PM tidal asymmetry curves and top co-located camera pairs"></div>
   <div class="takeaways">
     <div class="card"><h3>Consistent citywide reversal</h3><p>Among <b>21 co-located pairs (≤100 m)</b>, <b>14 flip sign</b> between AM (06–09 h) and PM (16–19 h), and <b>7 survive BH FDR q &lt; 0.05</b> (5,000 permutations).</p></div>
-    <div class="card"><h3>Ratchadaphisek Flagships</h3><p><b>224–225</b> (Criminal Court, 22 m): <b>swing 0.270</b> (4/5 weekdays, <b>q=0.004</b>). <b>124–125</b> (Police Box, 40 m): <b>swing 0.238</b>, flips <b>5/5 weekdays (q=0.004)</b>.</p></div>
+    <div class="card"><h3>Ratchadaphisek flagships</h3><p><b>224–225</b> (Criminal Court, 22 m): <b>swing 0.270</b> (4/5 weekdays, <b>q=0.004</b>). <b>124–125</b> (Police Box, 40 m): <b>swing 0.238</b>, flips <b>5/5 weekdays (q=0.004)</b>.</p></div>
     <div class="card"><h3>CBD &amp; river-bridge candidates</h3><p><b>603–604 Silom–Naradhiwas</b> (25 m, swing 0.225, <b>q=0.019</b>), <b>1132–1078 Wat Suwan</b> (q=0.019), <b>1368–546 Lan Phra Rup</b> (q=0.033) &amp; <b>26–1195 Mahai Sawan</b> (q=0.047).</p></div>
   </div>
-  <div class="page">18</div>
+  <div class="foot"><b>Part 4 / 5</b> · Spatial Vulnerability, Tidal Corridors &amp; Longdo Validation</div>
+  <div class="page">19</div>
 </section>
 
-<!-- 19 NEW: Finding 7 - Spatial Spillover & Feed Audit -->
+<!-- 20 Finding 7 - Spatial Spillover & Feed Audit -->
 <section class="slide">
-  <div class="kicker">Finding 7 · Spatial spillover &amp; anomaly audit</div>
+  <div class="kicker">Part 4 · Finding 7 · Spatial spillover &amp; anomaly audit</div>
   <h2 class="wide-h2">Local congestion decays within 1 km; 262 shocks isolate Mon 31 Aug</h2>
   <div class="widefig"><img src="../figures/spatial_and_audit.png" alt="Spatial distance decay Mantel test and hourly CCTV outage audit"></div>
   <div class="takeaways">
@@ -420,45 +573,50 @@
     <div class="card"><h3>Honest pairwise FDR limit</h3><p>Nearest neighbors (≤2 km, n=95) show median local lag-0 r=0.057, lag-1h=0.039; <b>0/442 individual links</b> clear day-block FDR &lt;0.05 (top: 119–1112 r=0.46, q=0.32).</p></div>
     <div class="card"><h3>262 traffic shocks (|z| ≥ 2.5)</h3><p><b>207 localized surges</b> (e.g. Triam Udom 239 z=+4.87), <b>18 corridor</b>, and <b>37 citywide shocks</b> led by Mon 31 Aug evening (−17.8%; 414 z=−7.36).</p></div>
   </div>
-  <div class="page">19</div>
+  <div class="foot"><b>Part 4 / 5</b> · Spatial Vulnerability, Tidal Corridors &amp; Longdo Validation</div>
+  <div class="page">20</div>
 </section>
 
-<!-- 20 NEW: Finding 8 - Longdo Traffic Cross-Validation & Accident Risk -->
+<!-- 21 Finding 8 - Longdo Traffic Cross-Validation & Accident Risk -->
 <section class="slide">
-  <div class="kicker">Finding 8 · Longdo Traffic cross-validation (Playwright)</div>
-  <h2 style="font-size:31px">Longdo probes prove wet-night glare &amp; expose 3.1× accident risk on bridges</h2>
-  <div class="figbox" style="flex:1.15"><img src="../figures/longdo_validation.png" alt="CCTV vs Longdo Traffic Index and 2026 bridge accident risk"></div>
+  <div class="kicker">Part 4 · Finding 8 · Longdo Traffic cross-validation (Playwright)</div>
+  <h2 class="wide-h2">Longdo probes prove wet-night glare &amp; expose 3.1× accident risk on bridges</h2>
+  <div class="widefig"><img src="../figures/longdo_validation.png" alt="CCTV vs Longdo Traffic Index and 2026 bridge accident risk"></div>
   <div class="takeaways">
     <div class="card"><h3>Dry vs. wet sensor proof</h3><p>CCTV tracks Longdo's GPS-probe index strongly in dry hours (<b>ρ=0.88</b>) but halves in rain (<b>ρ=0.44</b>). On Mon 31 Aug eve, Longdo rises <b>+11.1% (6.15)</b> while CCTV drops <b>−17.7%</b> — proving glare.</p></div>
     <div class="card"><h3>Bridges = 3.1× accident risk</h3><p>Bridges average <b>64.9 accidents/yr</b> (≤500 m) vs <b>21.0</b> on surface (<b>ρ=0.34, p&lt;0.001</b>). Traffic DNA separates 2026 road events (KW <b>p=0.027</b>); Mahai Sawan (167/yr) &amp; Wat Suwan (66/yr) are also tidal corridors.</p></div>
     <div class="card"><h3>11 shock–incident matches</h3><p><b>11 CCTV shocks (|z|≥2.5)</b> match Longdo incidents ≤1 km, ±1 h — Rama 9 (76 m, −48.8%), Phayathai (109 m, −48.5%), Phyathai 2 (671 m, +82.2%); signed means cancel (−1.1%, p=0.64).</p></div>
   </div>
-  <div class="page">20</div>
-</section>
-
-<!-- 21 Dashboard -->
-<section class="slide">
-  <div class="kicker">Component 3 · BI dashboard</div>
-  <h2>Explore every camera, DNA archetype, tidal pair and snapshot yourself</h2>
-  <div class="row" style="gap:20px">
-    <div class="col" style="flex:1.2"><div class="figbox"><img class="shot" src="fig/dash_overview_crop.png" alt="Dashboard overview tab"></div><div class="cap">Overview: KPIs and traffic vs rain through the week</div></div>
-    <div class="col" style="gap:12px">
-      <div class="figbox"><img class="shot" src="fig/dash_map_crop.png" alt="Dashboard map tab" style="object-position: center 40%"></div>
-      <div class="figbox"><img class="shot" src="fig/dash_explorer_crop.png" alt="Dashboard camera explorer tab"></div>
-      <div class="cap">Camera map and camera explorer (raw image for any snapshot)</div>
-    </div>
-  </div>
-  <p style="font-size:14.5px; margin-top:10px"><b>8 Tabs:</b> overview · map · rain vs congestion · road context (OSM) · traffic DNA · vulnerability &amp; corridors · anomalies &amp; CCTV audit · camera explorer. Filters: dates, day type, light phase, road class. <code>uv run streamlit run src/cctv/dashboard.py</code></p>
+  <div class="foot"><b>Part 4 / 5</b> · Spatial Vulnerability, Tidal Corridors &amp; Longdo Validation</div>
   <div class="page">21</div>
 </section>
 
-<!-- 22 Limitations -->
+<!-- ==================== PART 5: LIVE BI DEMO, LIMITS & WRAP-UP (Slides 22-24) ==================== -->
+
+<!-- 22 Dashboard & Live Demo -->
 <section class="slide">
-  <div class="kicker">Limits</div>
+  <div class="kicker">Part 5 · Component 3 · BI dashboard &amp; live demo</div>
+  <h2>Explore every camera, DNA archetype, tidal pair and snapshot live</h2>
+  <div class="row" style="gap:20px">
+    <div class="col" style="flex:1.2"><div class="figbox"><img class="shot" src="fig/dash_overview_crop.png" alt="Dashboard overview tab"></div><div class="cap">Overview: KPIs and traffic vs rain through the week (PyDuckLake gold / Streamlit Cloud)</div></div>
+    <div class="col" style="gap:12px">
+      <div class="figbox"><img class="shot" src="fig/dash_map_crop.png" alt="Dashboard map tab" style="object-position: center 40%"></div>
+      <div class="figbox"><img class="shot" src="fig/dash_explorer_crop.png" alt="Dashboard camera explorer tab"></div>
+      <div class="cap">Camera map &amp; camera explorer (raw CCTV frame for any snapshot)</div>
+    </div>
+  </div>
+  <p style="font-size:13.5px; margin-top:8px; line-height:1.45"><b>Live demo flow (1:45):</b> Overview filter → Traffic DNA → Tidal &amp; Vulnerability → Anomalies &amp; Camera Explorer.<br><b>Live URL:</b> <code>dsde-final-project-fuzcgxztsjboujcx2xfph3.streamlit.app</code> &nbsp;·&nbsp; <b>Local:</b> <code>uv run streamlit run src/cctv/dashboard.py</code></p>
+  <div class="foot"><b>Part 5 / 5</b> · Live BI Demo, Limitations &amp; Wrap-Up</div>
+  <div class="page">22</div>
+</section>
+
+<!-- 23 Limitations -->
+<section class="slide">
+  <div class="kicker">Part 5 · Limits &amp; next steps</div>
   <h2>A well-checked case study — honest about sample size &amp; power</h2>
   <div class="row">
     <div class="col">
-      <ul style="font-size:18.5px">
+      <ul style="font-size:18px">
         <li><b>One week (445 heavy-rain snapshots):</b> sufficient for the main +5.6 pt effect, Mantel test, and Longdo index validation, but widens interaction DiD CIs (p=0.11–0.16) and restricts per-link day-block FDR power.</li>
         <li><b>Area-level hourly rain:</b> Open-Meteo is gridded and averages short downpours over the full hour.</li>
         <li><b>Counts ≠ speed &amp; wet-night glare:</b> Longdo probes confirm YOLO loses recall in wet evening glare; 10-min snapshots cannot measure speed directly.</li>
@@ -466,24 +624,26 @@
       </ul>
     </div>
     <div class="col" style="flex:.85; gap:14px">
-      <div class="card"><h3>Next steps</h3><p style="font-size:16.5px">Extend scraping across a full monsoon season with TMD rain gauges; fuse Longdo GPS probes with CCTV to correct wet-night glare; pilot tidal lanes on Ratchadaphisek &amp; Mahai Sawan.</p></div>
+      <div class="card"><h3>Next steps</h3><p style="font-size:16px">Extend scraping across a full monsoon season with TMD rain gauges; fuse Longdo GPS probes with CCTV to correct wet-night glare; pilot tidal lanes on Ratchadaphisek &amp; Mahai Sawan.</p></div>
     </div>
   </div>
-  <div class="page">22</div>
+  <div class="foot"><b>Part 5 / 5</b> · Live BI Demo, Limitations &amp; Wrap-Up</div>
+  <div class="page">23</div>
 </section>
 
-<!-- 23 Wrap-up -->
+<!-- 24 Wrap-up -->
 <section class="slide">
-  <div class="kicker">Summary</div>
+  <div class="kicker">Part 5 · Summary</div>
   <h2>What we built and what we learned</h2>
   <div class="row" style="gap:20px">
-    <div class="card col"><h3>Data engineering</h3><p style="font-size:16px">Audited 61.3k frames down to 60,053 usable snapshots (−1,086 blank/frozen), YOLO11-L + 3 APIs + Playwright Longdo scraper in a 14-step DAG (32 pytest tests).</p></div>
-    <div class="card col"><h3>Data science</h3><p style="font-size:16px">1,000 hand labels, cross-fitted calibration, Traffic DNA (ARI 0.92), cluster-bootstrap DiD, 5,000-perm tidal asymmetry, Mantel sync &amp; Longdo validation.</p></div>
-    <div class="card col"><h3>Dashboard</h3><p style="font-size:16px">8-tab Streamlit app covering maps, OSM context, DNA clusters, tidal pairs, spatial links, shocks and raw frame inspection.</p></div>
-    <div class="card col"><h3>Key insights</h3><p style="font-size:16px"><b>Heavy rain → +5.6 pts</b> (signals +10.1). <b>3 DNA archetypes.</b> <b>7/21 FDR tidal corridors.</b> <b>≤1 km</b> spillover. <b>Longdo:</b> dry ρ=0.88 → wet 0.44; bridges <b>3.1×</b> accidents.</p></div>
+    <div class="card col"><h3>Data engineering</h3><p style="font-size:15.5px">Audited 61.3k → 60,053 frames (−1,086 blank/frozen), YOLO11-L + 3 APIs + Playwright Longdo in an <b>18-step PyDuckLake Medallion DAG</b> (41 ACID tables, 3 SQL views, 36 tests).</p></div>
+    <div class="card col"><h3>Data science</h3><p style="font-size:15.5px">1,000 hand labels, cross-fitted calibration, Traffic DNA (ARI 0.92), cluster-bootstrap DiD, 5,000-perm tidal asymmetry, Mantel sync &amp; Longdo validation.</p></div>
+    <div class="card col"><h3>BI dashboard</h3><p style="font-size:15.5px">8-tab Streamlit app (reads <code>PyDuckLake gold</code> locally &amp; live on Streamlit Cloud) covering maps, OSM, DNA, tidal pairs, shocks &amp; raw frames.</p></div>
+    <div class="card col"><h3>Key insights</h3><p style="font-size:15.5px"><b>Heavy rain → +5.6 pts</b> (signals +10.1). <b>3 DNA archetypes.</b> <b>7/21 FDR tidal corridors.</b> <b>≤1 km</b> spillover. <b>Longdo:</b> dry ρ=0.88 → wet 0.44; bridges <b>3.1×</b> accidents.</p></div>
   </div>
-  <p style="margin-top:28px; font-size:17px">Code, slides and video: see the Google Drive link on myCourseVille. Thank you!</p>
-  <div class="page">23</div>
+  <p style="margin-top:24px; font-size:16.5px">Code, slides, live dashboard &amp; video: see the Google Drive link on myCourseVille. Thank you!</p>
+  <div class="foot"><b>Part 5 / 5</b> · Live BI Demo, Limitations &amp; Wrap-Up</div>
+  <div class="page">24</div>
 </section>
 
 </body>
